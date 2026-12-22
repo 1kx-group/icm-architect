@@ -1,0 +1,15 @@
+{
+  "name": "dbrojas-icm",
+  "description": "The ICM Architect skill, packaged as a Claude plugin.",
+  "owner": {
+    "name": "dbrojas"
+  },
+  "plugins": [
+    {
+      "name": "icm-architect",
+      "source": "./",
+      "description": "Design or restructure folders, repos and knowledge into ICM workspaces that agents and people can both navigate.",
+      "category": "productivity"
+    }
+  ]
+}

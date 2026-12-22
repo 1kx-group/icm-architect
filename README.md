@@ -29,12 +29,26 @@ Keep the folder named `icm-architect`: a skill's name must match its folder.
 | Codex | `~/.agents/skills/` (all projects) or `.agents/skills/` in a repo |
 | Gemini CLI | `~/.gemini/skills/` or `~/.agents/skills/`, or install it with `gemini skills install` and this repo's Git URL |
 | Hermes Agent | `~/.hermes/skills/`, or list `~/.agents/skills` under `skills.external_dirs` in its config |
-| Claude Code | `~/.claude/skills/` or `.claude/skills/` in a project |
+| Claude Code | `~/.claude/skills/` or `.claude/skills/` in a project, or install it as a plugin (below) |
 | Claude apps | zip the folder (the folder itself is the zip root) and upload it under Customize → Skills |
 | Cursor, GitHub Copilot and other Agent Skills clients | that client's skills folder |
 | Any other agent or model | give it the folder and say "use this skill", or paste `SKILL.md` and then each file it points you to |
 
 One copy in `~/.agents/skills/` serves Codex and Gemini CLI, and Hermes can be pointed at it.
+
+### As a Claude Code plugin
+
+This repo is also a plugin marketplace with one plugin in it:
+
+```bash
+claude plugin marketplace add dbrojas/icm-architect
+```
+
+```bash
+claude plugin install icm-architect@dbrojas-icm
+```
+
+The manifests set no `version`, so every commit on the default branch counts as an update. `claude plugin update icm-architect@dbrojas-icm` fetches the latest.
 
 Then ask your agent to "ICM this", "structure this for agents", or "build me a workspace for X".
 
